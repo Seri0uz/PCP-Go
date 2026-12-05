@@ -36,6 +36,10 @@ So lassen sich Ergebnisse, regelmässige Aktionen und Zeitlimits koordinieren.
 
 ### Go Interfaces
 
+Im Beispiel unter `examples/interfaces/interface.go` definiert Shape ein Interface mit der Methode `Area() float64`. Circle und Triangle erfüllen dieses Interface automatisch, weil beide diese Methode bereitstellen. Der Slice `[]Shape` kann deshalb beide Formen aufnehmen.
+
+Die Funktion `show` verwendet `any`, einen Alias für das leere Interface `interface{}`. Es kann Werte beliebiger Typen entgegennehmen, im Beispiel sowohl Formen als auch ihre berechnete Flächen.
+
 ## Technisches Team-Fazit
 
 ## Fazit Bruno
