@@ -1,7 +1,5 @@
 # Golang Bericht
 
-## Einführung in Go
-
 ## Fokuspunkte
 
 ### Go Routinen & Channels
@@ -32,7 +30,20 @@ So lassen sich Ergebnisse, regelmässige Aktionen und Zeitlimits koordinieren.
 
 ### Structural & Nominal Typing
 
-### Maps & Slices
+Beim **Nominal Typing** zählt der Typname bzw. die Deklaration (z. B. Java), beim **Structural Typing** die vorhandene Struktur wie Methoden oder Felder (z. B. TypeScript). Go kombiniert beide Ansätze je nach Konstrukt:
+
+* **Benannte Typen (nominal):** In `nominal-typing.go` sind `Country` und `City` trotz identischer Felder nicht austauschbar. Eine explizite Konvertierung (`Country(zh)`) ist aber möglich, da der Aufbau übereinstimmt.
+* **Interfaces (strukturell):** In `structural-typing.go` erfüllen `Dog`, `Robot` und `Parrot` das Interface `Speaker` implizit über `Speak()` – eine zusätzliche Methoden wie `Fly()` stören nicht.
+* **Anonyme Structs (strikt strukturell):** In `anonymous-struct.go` passen `Country` und `City` zu `printName`, während `CityWithCanton` wegen eines zusätzlichen Feldes scheitert.
+
+**Vorteil**: Nominales Typing verhindert versehentliches Vertauschen (z. B. `City` statt `Country`) bereits zur Compile-Zeit; `Country(zh)` macht Umwandlungen explizit sichtbar.
+
+**Probleme**: Ein Typ erfüllt ein Interface schon, wenn Methodenname und Signatur passen, auch wenn die Semantik abweicht (z. B. wenn `Speak()` in einem anderen Kontext etwas anderes bedeuten würde). Interfaces prüfen ausschliesslich Methoden (keine Struct-Felder), und anonyme Struct-Parameter verlangen exakte Übereinstimmung statt zusätzlicher Felder wie in TypeScript.
+
+### Slices & Maps
+Ein `slice` ist eine dynamisch erweiterbare Datenstruktur, die auf einem Array basiert und vom Konzept her beispielsweise einer `ArrayList` in Java ähnelt. Eine Besonderheit ist jedoch, dass sich mehrere Slices denselben Speicher teilen können und die Kapazität mit `cap(s)` abgefragt werden kann.
+
+`Maps` ähnelt in Java vom Konzept den `HashMap`. Jeder Schlüssel ist eindeutig, jedoch kann die Reihenfolge nicht garantiert werden. Go variiert diese Reihenfolge sogar absichtlich, damit sich Programme nicht auf eine bestimmte Reihenfolge verlassen.
 
 ### Go Interfaces
 
