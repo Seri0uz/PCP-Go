@@ -16,7 +16,7 @@ func callWeatherService(ctx context.Context, number int) Result {
 	case <-time.After(delay):
 		errChance := rand.Intn(2)
 		if errChance == 0 {
-			return Result{Error: errors.New("fehler in der celsius berechnung"), Name: number}
+			return Result{Error: errors.New("wetterdienst nicht erreichbar"), Name: number}
 		}
 		celsius := rand.Intn(100)
 		return Result{Celsius: celsius, Name: number}
@@ -40,17 +40,20 @@ func main() {
 	ch := make(chan Result, 3)
 
 	for i := range 3 {
-		ch <- callWeatherService(ctx, i)
+		go func() {
+			ch <- callWeatherService(ctx, i)
+		}()
 	}
 
-	for r := range ch {
+	for range 3 {
+		r := <-ch
 		if r.Error != nil {
-			fmt.Println(r.Name, "ist abgebrochen mit Fehler", r.Error)
+			fmt.Printf("Wetterdienst %d: Abfrage fehlgeschlagen: %v\n", r.Name, r.Error)
 			continue
 		}
 		fmt.Println("(", r.Name, ")", r.Celsius, "Grad Celsius")
 		return
 	}
 
-	fmt.Println("Celsius Berechnung konnte nicht abgerufen werden")
+	fmt.Println("Temperatur konnte von keinem Wetterdienst abgerufen werden")
 }
