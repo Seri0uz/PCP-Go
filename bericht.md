@@ -42,7 +42,7 @@ Beim **Nominal Typing** zählt der Typname bzw. die Deklaration (z. B. Java), be
 * **Interfaces (strukturell):** In `structural-typing.go` erfüllen `Dog`, `Robot` und `Parrot` das Interface `Speaker` implizit über `Speak()` – eine zusätzliche Methoden wie `Fly()` stören nicht.
 * **Anonyme Structs (strikt strukturell):** In `anonymous-struct.go` passen `Country` und `City` zu `printName`, während `CityWithCanton` wegen eines zusätzlichen Feldes scheitert.
 
-**Vorteil**: Nominales Typing verhindert versehentliches Vertauschen (z. B. `City` statt `Country`) bereits zur Compile-Zeit; `Country(zh)` macht Umwandlungen explizit sichtbar.
+**Vorteil**: Nominales Typing verhindert versehentliches Vertauschen (z. B. `City` statt `Country`) bereits zur Compile-Zeit. `Country(zh)` macht Umwandlungen explizit sichtbar.
 
 **Probleme**: Ein Typ erfüllt ein Interface schon, wenn Methodenname und Signatur passen, auch wenn die Semantik abweicht (z. B. wenn `Speak()` in einem anderen Kontext etwas anderes bedeuten würde). Interfaces prüfen ausschliesslich Methoden (keine Struct-Felder), und anonyme Struct-Parameter verlangen exakte Übereinstimmung statt zusätzlicher Felder wie in TypeScript.
 
@@ -61,5 +61,7 @@ Die Funktion `show` verwendet `any`, einen Alias für das leere Interface `inter
 ## Technisches Team-Fazit
 
 ## Fazit Bruno
+Mir gefällt dass Go eine einfache und schnelle Programmiersprache ist. Überzeugt hat mich Go vor allem bei der Nebenläufigkeit, so einfach habe ich das bisher bei keiner anderen Sprache gesehen.
+Gewöhnungsbedürftig finde ich allerdings, dass Go teilweise vielleicht zu minimalistisch ist. Zum Beispiel gibt es bei der Sichtbarkeit nur zwei Stufen, die über die Gross- und Kleinschreibung gesteuert werden, und es gibt keine echten Enums. Ausserdem muss man Fehler immer explizit prüfen (if err != nil), statt sie zum Beispiel mit try/catch zu behandeln. Das führt aus meiner Sicht zu viel repetitivem Code.
 
 ## Fazit Samuel
