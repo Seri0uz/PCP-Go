@@ -16,8 +16,8 @@ Die `sync.WaitGroup` stellt sicher, dass `main` auf alle Bestellungen wartet, be
 
 Channels ermöglichen den typisierten Datenaustausch und, wie WaitGroups, die Synchronisation zwischen Goroutinen. Eine Goroutine sendet Werte über einen Channel, eine andere empfängt sie.
 
-**Ungepufferte Channels** `(make(chan int))` übertragen einen Wert erst, wenn Sender und Empfänger bereit sind. 
-**Gepufferte Channels** `(make(chan int, 3))` speichern bis zu drei Werte zwischen. Das Senden blockiert erst bei einem vollem Puffer, das Empfangen bei einem leerem, noch offenem Channel.
+* **Ungepufferte Channels** `(make(chan int))` übertragen einen Wert erst, wenn Sender und Empfänger bereit sind.
+* **Gepufferte Channels** `(make(chan int, 3))` speichern bis zu drei Werte zwischen. Das Senden blockiert erst bei einem vollem Puffer, das Empfangen bei einem leerem, noch offenem Channel.
 
 Channels eignen sich dabei besonders gut, um Verarbeitungsstufen zu einer Pipeline zu verbinden. Jede Stufe startet eine Goroutine, liest Werte aus einem Eingabe-Channel und reicht ihre Ergebnisse über einen Ausgabe-Channel weiter.
 
@@ -61,7 +61,12 @@ Die Funktion `show` verwendet `any`, einen Alias für das leere Interface `inter
 ## Technisches Team-Fazit
 
 ## Fazit Bruno
+
 Mir gefällt dass Go eine einfache und schnelle Programmiersprache ist. Überzeugt hat mich Go vor allem bei der Nebenläufigkeit, so einfach habe ich das bisher bei keiner anderen Sprache gesehen.
-Gewöhnungsbedürftig finde ich allerdings, dass Go teilweise vielleicht zu minimalistisch ist. Zum Beispiel gibt es bei der Sichtbarkeit nur zwei Stufen, die über die Gross- und Kleinschreibung gesteuert werden, und es gibt keine echten Enums. Ausserdem muss man Fehler immer explizit prüfen (if err != nil), statt sie zum Beispiel mit try/catch zu behandeln. Das führt aus meiner Sicht zu viel repetitivem Code.
+Gewöhnungsbedürftig finde ich allerdings, dass Go teilweise vielleicht zu minimalistisch ist. Zum Beispiel gibt es bei der Sichtbarkeit nur zwei Stufen, die über die Gross- und Kleinschreibung gesteuert werden, und es gibt keine echten Enums. Ausserdem muss man Fehler immer explizit prüfen `(if err != nil)`, statt sie zum Beispiel mit try/catch zu behandeln. Das führt aus meiner Sicht zu viel repetitivem Code.
 
 ## Fazit Samuel
+
+Ich hatte Spass, diese Programmiersprache kennenzulernen. Die Konzepte sind gut verständlich, vor allem die Nebenläufigkeit finde ich sehr cool und einfach gelöst.
+Der Funktionsumfang ist eher schmal. Für die Use Cases von Go finde ich das aber positiv, weil die Sprache dadurch übersichtlich bleibt. Es gibt auch intelligente Features wie die Race Detection. Der Compiler ist sehr streng: Variablen oder Imports, die man deklariert, aber nicht nutzt, sind keine Warnung, sondern ein Error, und das Programm kompiliert gar nicht erst. Das hilft natürlich, weil der Code dadurch sauber bleibt. Beim Ausprobieren oder Debuggen kann es aber auch nervig sein, wenn man kurz etwas auskommentiert und dann plötzlich nichts mehr läuft.
+Alles in allem hat mich Go gecatcht, und ich werde die Sprache sicher weiterverfolgen.
