@@ -2,7 +2,7 @@ package main
 
 import "fmt"
 
-// Stufe 1: Zahlen erzeugen.
+// Stufe 1: Zahlen erzeugen und an double weitergeben
 func generate(nums ...int) <-chan int {
 	out := make(chan int)
 
@@ -16,7 +16,7 @@ func generate(nums ...int) <-chan int {
 	return out
 }
 
-// Stufe 2: Jede Zahl verdoppeln.
+// Stufe 2: Jede Zahl verdoppeln und an main weitergeben
 func double(in <-chan int) <-chan int {
 	out := make(chan int)
 
