@@ -2,7 +2,7 @@
 
 ## Fokuspunkte
 
-### Go Routinen & Channels
+### Go Routinen
 
 Mit dem Keyword `go` lässt sich ein Funktionsaufruf als Goroutine starten.
 Der Go-Scheduler verteilt viele Goroutinen auf mehrere Betriebssystem-Threads, sodass nicht jede Goroutine einen eigenen Thread benötigt. 
@@ -12,7 +12,7 @@ Im Beispiel unter `examples/concrreny/goroutines` startet **`go func() { ... }()
 
 Die `sync.WaitGroup` stellt sicher, dass `main` auf alle Bestellungen wartet, bevor das Programm endet. `wg.Add(1)` erhöht vor jedem Start die Anzahl ausstehender Aufgaben. `defer` verschiebt einen Funktionsaufruf bis zum Verlassen der umgebenden Funktion: `defer wg.Done()` reduziert den Zähler somit beim Beenden der Goroutine, auch bei einem vorzeitigen `return`. `wg.Wait()` blockiert `main`, bis der Zähler null ist und damit alle Bestellungen abgeschlossen sind.
 
-#### Channels
+### Channels
 
 Channels ermöglichen den typisierten Datenaustausch und, wie WaitGroups, die Synchronisation zwischen Goroutinen. Eine Goroutine sendet Werte über einen Channel, eine andere empfängt sie.
 
@@ -26,7 +26,7 @@ Die Funktion `func generate(nums ...int) <-chan int` erwartet Zahlen und sendet 
 
 Die Signatur `double(in <-chan int) <-chan int` schränkt dabei die Zugriffsrichtung ein. `<-chan int` erlaubt ausschliesslich das Empfangen, `chan<- int` ausschliesslich das Senden.
 
-#### Select
+### Select
 
 Mit `select` wartet eine Goroutine auf mehrere Channel-Operationen gleichzeitig und führt einen bereiten Fall aus. So lassen sich Ergebnisse, regelmässige Aktionen und Timeouts in einer einzigen Kontrollstruktur koordinieren.
 Sind mehrere Fälle bereit, wird einer davon zufällig ausgewählt.
@@ -59,6 +59,12 @@ Im Beispiel unter `examples/interfaces/interface.go` definiert Shape ein Interfa
 Die Funktion `show` verwendet `any`, einen Alias für das leere Interface `interface{}`. Es kann Werte beliebiger Typen entgegennehmen, im Beispiel sowohl Formen als auch ihre berechnete Flächen.
 
 ## Technisches Team-Fazit
+
+Go ist eine einfache und übersichtliche Programmiersprache. Besonders stark ist die Nebenläufigkeit. Mit Goroutinen und Channels lassen sich viele Aufgaben mit wenig Code nebenläufig bearbeiten und koordinieren. Die statische Typisierung erkennt viele Fehler bereits beim Kompilieren, während implizite Interfaces flexible Schnittstellen ermöglichen.
+
+Der kleine Sprachumfang erleichtert den Einstieg, schränkt aber auch die Ausdrucksmöglichkeiten ein. Beispielsweise gibt es keine echten Enums, und die explizite Fehlerbehandlung mit `if err != nil` führt häufig zu repetitivem Code. Ausserdem verhindert die einfache Verwendung von Goroutinen nicht automatisch Data Races oder Deadlocks. Go bietet dazu jedoch einen integrierten Race Detector.
+
+Analog zu den Figurenvergleichen aus Seven Languages in Seven Weeks ist Go für uns Gru: Die Goroutinen sind seine Minions, die viele Aufgaben gleichzeitig erledigen, aber klare Koordination brauchen. Insgesamt eignet sich Go besonders für Backend- und Netzwerkdienste, bei denen Nebenläufigkeit und gut verständlicher Code wichtig sind. Dass auch Docker Engine, Kubernetes und Caddy in Go geschrieben sind, zeigt den praktischen Einsatz in diesem Bereich.
 
 ## Fazit Bruno
 

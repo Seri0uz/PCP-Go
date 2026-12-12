@@ -1,8 +1,9 @@
+// Keine Synchronisation von Goroutinen
+
 package main
 
 import (
 	"fmt"
-	"sync"
 	"time"
 )
 
@@ -11,15 +12,13 @@ type Order struct {
 	PrepTime    time.Duration
 }
 
-func processOrder(waiterID int, order Order) string {
+func processOrder(order Order) {
 	// Kochzeit simulieren
-	fmt.Printf("Waiter %d: Preparing order for table %d...\n", waiterID, order.TableNumber)
+	fmt.Printf("Preparing order for table %d...\n", order.TableNumber)
 
 	time.Sleep(order.PrepTime)
 
-	fmt.Printf("Waiter %d: Order ready for table %d!\n\n", waiterID, order.TableNumber)
-
-	return "order has been done"
+	fmt.Printf("Order ready for table %d!\n\n", order.TableNumber)
 }
 
 func main() {
@@ -31,18 +30,7 @@ func main() {
 		{TableNumber: 5, PrepTime: 4 * time.Second},
 	}
 
-	wg := sync.WaitGroup{}
-
-	for waiterID, order := range orders {
-		wg.Add(1)
-
-		go func() {
-			defer wg.Done()
-			processOrder(waiterID, order)
-		}()
+	for _, order := range orders {
+		go processOrder(order)
 	}
-
-	wg.Wait()
-
-	fmt.Println("all orders done")
 }
